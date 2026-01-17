@@ -1,8 +1,48 @@
-Ted's vision for global harmony centered on peace and love everywhere begins with cultivating individual inner peace, as the 
-belief is that external change must first start within. His ideas emphasize the transformative power of empathy and communication, 
-suggesting that by truly listening to and understanding one another—even those with whom we disagree—we can break down barriers 
-and build uncommon connections. 
 
-Ted advocates for a collective commitment to small, consistent acts of kindness and generosity, believing these ripple effects can 
-eventually touch millions and foster a kinder, gentler global community. Ultimately, his philosophy suggests that prioritizing 
-compassion and recognizing our shared humanity is the most effective path to a world where love can indeed make a difference.
+To secure the main branch of a public GitHub repository, best practices focus on requiring all changes to go through a pull request (PR)
+workflow with mandatory reviews and automated checks. This prevents unapproved or buggy code from being merged directly. 
+
+Branch protection rules are available for public repositories under all GitHub plans. By default, external collaborators cannot push directly 
+to a public repository's main branches; they must use the fork and pull request method. Branch protection enhances this by adding mandatory
+checks to the pull requests themselves. 
+
+Recommended Branch Protection Settings
+
+Apply these settings to your primary branches (commonly main or master): 
+
+Require a pull request before merging: This is the foundational rule that enforces the PR workflow, preventing direct pushes to the branch.
+
+Require approvals: Specify the number of approving reviews needed before a PR can be merged (at least one is a common minimum for open-source projects).
+
+Dismiss stale pull request approvals when new commits are pushed: This ensures that reviews are current with the latest code, preventing the merge of unreviewed changes.
+
+Require status checks to pass before merging: Integrate continuous integration (CI) tests, linting, or security scans (using GitHub Actions, for example) that must pass automatically 
+before a merge is allowed. Ensure you select the specific checks you want to require.
+
+Require branches to be up to date before merging: This ensures PRs are tested against the very latest version of the base branch, reducing the chance of merge conflicts.
+
+Include administrators: Apply these rules to everyone, including repository administrators, to ensure a consistent workflow and prevent elevated privileges from bypassing quality checks.
+
+Do not allow force pushes: This prevents contributors from rewriting the branch's commit history, which can lead to data loss and workflow disruption.
+
+Allow deletions: Uncheck this option to prevent the accidental or malicious deletion of the protected branch. 
+
+How to Set Up Branch Protection Rules
+
+You can configure these rules within your repository's settings: 
+
+Navigate to the main page of your repository on GitHub.
+
+Click the Settings tab.
+
+In the left sidebar, click Branches under "Code and automation".
+
+Next to "Branch protection rules", click Add rule.
+
+Under "Branch name pattern", type the name of the branch you want to protect (e.g., main).
+
+Select the desired options from the list above. Remember to check Include administrators for robust security.
+
+Click Create to save the rule. 
+
+For organizational consistency, consider using GitHub repository rulesets to apply these best practices across multiple public repositories. 
